@@ -26,6 +26,10 @@ api.interceptors.response.use(
 
 export function getApiErrorMessage(err: unknown, fallback: string): string {
   if (axios.isAxiosError<{ message?: string | string[] }>(err)) {
+    if (err.response?.status === 429) {
+      return "Terlalu banyak percobaan login. Silakan coba lagi dalam 1 menit.";
+    }
+
     const msg = err.response?.data?.message;
     const formatted = Array.isArray(msg) ? msg.join(", ") : msg;
     if (formatted) {

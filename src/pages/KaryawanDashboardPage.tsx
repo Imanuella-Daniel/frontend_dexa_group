@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import { Clock, Upload, CheckCircle2, Camera, Calendar, Image as ImageIcon, Loader2 } from "lucide-react";
+import { Clock, Upload, CheckCircle2, Camera, Calendar, Loader2 } from "lucide-react";
 import api, { getApiErrorMessage } from "../api/axios";
 import { getStoredUser } from "../utils/auth";
 import { formatJam } from "../utils/formatters";
@@ -9,6 +9,8 @@ import DashboardHeader from "../components/DashboardHeader";
 import FotoPreviewModal from "../components/FotoPreviewModal";
 import type { UserProfile } from "../types/auth";
 import type { AbsensiItem } from "../types/absensi";
+import TombolLihatFoto from "../components/TombolLihatFoto";
+import StatusAbsensiBadge from "../components/StatusAbsensiBadge";
 
 export default function KaryawanDashboardPage() {
   const navigate = useNavigate();
@@ -58,7 +60,8 @@ export default function KaryawanDashboardPage() {
     void ambilRiwayat();
   }, [ambilRiwayat, navigate, user]);
 
-  const tanggalHariIni = new Date().toISOString().split("T")[0];
+  const sekarang = new Date();
+  const tanggalHariIni = `${sekarang.getFullYear()}-${String(sekarang.getMonth() + 1).padStart(2, "0")}-${String(sekarang.getDate()).padStart(2, "0")}`;
   const absenHariIni = riwayat.find((item) => item.tanggal_absen === tanggalHariIni);
 
   const handlePilihFoto = (e: ChangeEvent<HTMLInputElement>) => {
@@ -232,15 +235,7 @@ export default function KaryawanDashboardPage() {
                 <div>
                   <h2 className="text-base font-bold text-slate-900">Anda Sudah Clock-In Hari Ini</h2>
                   <p className="text-sm text-slate-600 mt-1">
-                    Tercatat masuk pukul <span className="font-semibold">{formatJam(absenHariIni.jam_masuk)}</span> dengan status{" "}
-                    <span
-                      className={`inline-block px-2 py-0.5 rounded-full text-xs font-semibold ${
-                        absenHariIni.status === "TEPAT_WAKTU" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"
-                      }`}
-                    >
-                      {absenHariIni.status === "TEPAT_WAKTU" ? "Tepat Waktu" : "Terlambat"}
-                    </span>
-                    .
+                    Tercatat masuk pukul <span className="font-semibold">{formatJam(absenHariIni.jam_masuk)}</span> dengan status <StatusAbsensiBadge status={absenHariIni.status} />.
                   </p>
                 </div>
 
@@ -307,19 +302,10 @@ export default function KaryawanDashboardPage() {
                       <td className="px-6 py-3.5 text-slate-700">{formatJam(item.jam_masuk)}</td>
                       <td className="px-6 py-3.5 text-slate-700">{formatJam(item.jam_pulang)}</td>
                       <td className="px-6 py-3.5">
-                        <span className={`px-2.5 py-1 rounded-full text-xs font-semibold ${item.status === "TEPAT_WAKTU" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>
-                          {item.status === "TEPAT_WAKTU" ? "Tepat Waktu" : "Terlambat"}
-                        </span>
+                        <StatusAbsensiBadge status={item.status} />
                       </td>
                       <td className="px-6 py-3.5 text-center">
-                        <button
-                          type="button"
-                          onClick={() => setFotoModal(`http://localhost:3001/uploads/${item.nama_foto}`)}
-                          className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-2.5 py-1.5 rounded-lg transition cursor-pointer"
-                        >
-                          <ImageIcon className="w-3.5 h-3.5" />
-                          Lihat Foto
-                        </button>
+                        <TombolLihatFoto namaFoto={item.nama_foto} onPreview={setFotoModal} />
                       </td>
                     </tr>
                   ))}

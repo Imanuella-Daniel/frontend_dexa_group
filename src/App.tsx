@@ -1,7 +1,8 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import LoginPage from "./pages/LoginPage";
 import KaryawanDashboardPage from "./pages/KaryawanDashboardPage";
-import AdminDashboardPage from "./pages/AdminDashboardPage";
+import AdminMonitoringPage from "./pages/AdminMonitoringPage";
+import AdminKaryawanPage from "./pages/AdminKaryawanPage";
 
 export default function App() {
   return (
@@ -9,7 +10,8 @@ export default function App() {
       <Routes>
         <Route path="/login" element={<LoginPage />} />
         <Route path="/karyawan/absensi" element={<KaryawanDashboardPage />} />
-        <Route path="/admin/monitoring" element={<AdminDashboardPage />} />
+        <Route path="/admin/monitoring" element={<AdminMonitoringPage />} />
+        <Route path="/admin/karyawan" element={<AdminKaryawanPage />} />
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </BrowserRouter>
