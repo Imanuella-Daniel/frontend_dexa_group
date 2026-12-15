@@ -52,8 +52,7 @@ export default function LoginPage() {
           <div className="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center mb-3 shadow-sm">
             <Building2 className="w-6 h-6" />
           </div>
-          <h1 className="text-2xl font-bold text-slate-900">Portal Absensi WFH</h1>
-          <p className="text-sm text-slate-500 mt-1">Dexa Group — Sistem Kehadiran & Monitoring Kerja Jarak Jauh</p>
+          <h1 className="text-2xl font-bold text-slate-900">Login Absensi WFH</h1>
         </div>
 
         {error && <AlertBanner pesanError={error} onClear={() => setError("")} />}

@@ -64,7 +64,6 @@ export default function AdminMonitoringPage() {
         <div className="p-5 border-b border-slate-200 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <h2 className="font-bold text-slate-900 text-base">Laporan Kehadiran WFH</h2>
-            <p className="text-xs text-slate-500 mt-0.5">Pantau jam masuk, jam pulang, status keterlambatan, dan bukti foto karyawan.</p>
           </div>
 
           <form onSubmit={handleFilterAbsensi} className="flex flex-wrap items-end gap-2.5">

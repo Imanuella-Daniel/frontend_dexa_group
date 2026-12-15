@@ -132,7 +132,7 @@ export default function KaryawanDashboardPage() {
 
   return (
     <div className="min-h-screen bg-slate-100">
-      <DashboardHeader title="Portal Absensi WFH" user={user} subtitleField="departemen" maxWidthClass="max-w-5xl" />
+      <DashboardHeader title="Login Absensi WFH" user={user} subtitleField="departemen" maxWidthClass="max-w-5xl" />
 
       <main className="max-w-5xl mx-auto px-4 py-6 space-y-6">
         <AlertBanner pesanSukses={pesanSukses} pesanError={pesanError} />

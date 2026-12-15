@@ -1,75 +1,56 @@
-# React + TypeScript + Vite
+# Frontend — Sistem Absensi WFH & Monitoring Karyawan
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Antarmuka web berbasis **React + TypeScript** untuk pencatatan kehadiran _Work From Home_ (WFH) karyawan dengan bukti foto serta dashboard monitoring dan pengelolaan data master karyawan oleh Admin HRD.
 
-Currently, two official plugins are available:
+- **Repository Backend:** https://github.com/Imanuella-Daniel/test_dexa_group
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
 
-## React Compiler
+- **Framework & Bahasa:** React, TypeScript, Vite
+- **Styling & Ikon:** Tailwind CSS, Lucide React
+- **Routing & HTTP Client:** React Router DOM, Axios (dengan _interceptor_ JWT & penanganan otomatis status `401` / `429`)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Fitur Utama
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Autentikasi & Proteksi Rute:**
+  - Halaman login dengan fitur _show/hide password_, validasi _rate limit_, dan tombol isi cepat akun pengujian.
+  - Penyimpanan token JWT di `localStorage` serta pembatasan akses halaman berdasarkan peran (`ADMIN_HRD` vs `KARYAWAN`).
+- **Dashboard Karyawan (`/karyawan/absensi`):**
+  - _Clock-In_ WFH dengan unggah dan validasi bukti foto (JPG/JPEG/PNG, maksimal 5 MB).
+  - _Clock-Out_ harian dan tabel riwayat kehadiran pribadi dengan status (`TEPAT_WAKTU` / `TERLAMBAT`).
+- **Monitoring Absensi HRD (`/admin/monitoring`):**
+  - Tampilan _view-only_ seluruh data kehadiran WFH karyawan.
+  - Filter berdasarkan tanggal dan departemen serta modal pratinjau bukti foto WFH.
+- **Manajemen Master Karyawan (`/admin/karyawan`):**
+  - Tambah, ubah, dan nonaktifkan akun karyawan (_soft-delete_) dengan penomoran NIP otomatis dari backend.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Langkah Instalasi & Menjalankan Aplikasi
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Prasyarat
 
+- Node.js `v20.19+` atau `v22.12+`
+- Server backend dari repositori [`test_dexa_group`](https://github.com/Imanuella-Daniel/test_dexa_group) sudah berjalan di **`http://localhost:3001`**
+
+### Menjalankan Secara Lokal
+
+```bash
+git clone [https://github.com/Imanuella-Daniel/frontend_dexa_group.git]
+cd frontend_dexa_group
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Aplikasi web dapat diakses melalui **`http://localhost:5173`**.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Akun Demo Pengujian
 
-```
+| Peran         | Email                | Password      | Hak Akses                                                                     |
+| :------------ | :------------------- | :------------ | :---------------------------------------------------------------------------- |
+| **Admin HRD** | `hrd@dexagroup.com`  | `password123` | Monitoring absensi WFH (view-only, filter, lihat foto) & CRUD master karyawan |
+| **Karyawan**  | `budi@dexagroup.com` | `password123` | Clock-In (unggah foto WFH), Clock-Out, & melihat riwayat absensi pribadi      |
